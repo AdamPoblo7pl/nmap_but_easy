@@ -52,7 +52,13 @@ else
 fi
 echo "Service and version Detection. choose number from -1 to 9 | -1 = off | 0 = lowest intensity | 9 = highest intensity(default 7)"
 read SaVDetection
-if [[ $SaVDetection < -1 && $SavDetection < 10 ]]; then
+if [[ $SaVDetection > -1 && $SavDetection < 10 ]]; then
 	arguments="${arguments} -sV -version-intensity ${SaVDetection}"
+fi
+echo "OS Detection | 1 = on | 0 = off"
+read OSDetection
+if [[ $OSDetection = 1 ]]; then
+	arguments="${arguments} -O"
+fi
 echo "sudo nmap ${target} ${arguments}"
 sudo nmap $target $arguments
