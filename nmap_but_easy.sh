@@ -50,15 +50,21 @@ elif [[ $choice == 10 ]]; then
 else
 	arguments=" -sS"
 fi
+echo " "
 echo "Service and version Detection. choose number from -1 to 9 | -1 = off | 0 = lowest intensity | 9 = highest intensity(default 7)"
 read SaVDetection
 if [[ $SaVDetection > -1 && $SavDetection < 10 ]]; then
 	arguments="${arguments} -sV -version-intensity ${SaVDetection}"
 fi
+echo " "
 echo "OS Detection | 1 = on | 0 = off"
 read OSDetection
 if [[ $OSDetection = 1 ]]; then
 	arguments="${arguments} -O"
 fi
+echo "Timing and Performance. Adjust scan speed and stealth based on your target environment and detection risk from 0(lovest speed and detection risk) to 5(highest speed and detection risk. 5 may miss open ports due to speed)"
+read -p "default is 3. choose from 0 to 5: " speed
+arguments="${arguments} -T${speed}"
+echo " "
 echo "sudo nmap ${target} ${arguments}"
 sudo nmap $target $arguments
