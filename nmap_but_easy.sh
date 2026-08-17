@@ -63,8 +63,13 @@ if [[ $OSDetection = 1 ]]; then
 	arguments="${arguments} -O"
 fi
 echo "Timing and Performance. Adjust scan speed and stealth based on your target environment and detection risk from 0(lovest speed and detection risk) to 5(highest speed and detection risk. 5 may miss open ports due to speed)"
-read -p "default is 3. choose from 0 to 5: " speed
+read -p "default=3. choose from 0 to 5: " speed
 arguments="${arguments} -T${speed}"
+echo " "
+echo "Port Specification. choose ports to scan(example. from 1 to 1000)"
+read -p "first port(default=1)(min=1): " first
+read -p "last port(default=100)(max=65535): " last
+arguments="${arguments} -p ${first}-${last}"
 echo " "
 echo "sudo nmap ${target} ${arguments}"
 sudo nmap $target $arguments
